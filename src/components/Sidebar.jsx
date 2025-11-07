@@ -38,15 +38,48 @@ export default function Sidebar() {
 
 function Overview() {
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div>
         <h2 className="text-xl font-semibold text-slate-900">{company.name}</h2>
-        <p className="text-sm text-slate-600">{company.tagline}</p>
+        <p className="text-sm text-slate-600 mt-1">{company.tagline}</p>
       </div>
-      <div className="grid grid-cols-1 gap-4 text-sm text-slate-700">
-        <Section title="Locations" items={company.locations} />
-        <Section title="Certifications" items={company.certifications} />
-        <Section title="Main Ports" items={company.mainPorts} />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-3">
+            Locations
+          </h3>
+          <div className="space-y-2">
+            {company.locations.map((location) => (
+              <div key={location} className="text-sm text-slate-700">
+                {location}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-3">
+            Certifications
+          </h3>
+          <div className="space-y-2">
+            {company.certifications.map((cert) => (
+              <div key={cert} className="text-sm text-slate-700">
+                {cert}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-3">
+            Main Ports
+          </h3>
+          <div className="space-y-2">
+            {company.mainPorts.map((port) => (
+              <div key={port} className="text-sm text-slate-700">
+                {port}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -60,12 +93,10 @@ function Products() {
         <table className="w-full text-sm text-left">
           <thead className="bg-slate-50 text-slate-600 uppercase text-xs">
             <tr>
-              <th className="px-3 py-2">ID</th>
               <th className="px-3 py-2">Name</th>
               <th className="px-3 py-2">Origin</th>
               <th className="px-3 py-2">Grade</th>
               <th className="px-3 py-2">MOQ</th>
-              <th className="px-3 py-2">Incoterms</th>
               <th className="px-3 py-2">Price USD/MT</th>
               <th className="px-3 py-2">Status</th>
             </tr>
@@ -73,14 +104,10 @@ function Products() {
           <tbody className="divide-y divide-slate-100">
             {products.map((product) => (
               <tr key={product.id} className="hover:bg-slate-50">
-                <td className="px-3 py-2 font-medium text-slate-900">{product.id}</td>
-                <td className="px-3 py-2">{product.name}</td>
+                <td className="px-3 py-2 font-medium text-slate-900">{product.name}</td>
                 <td className="px-3 py-2">{product.origin}</td>
                 <td className="px-3 py-2">{product.grade}</td>
                 <td className="px-3 py-2">{product.moqMt} MT</td>
-                <td className="px-3 py-2 text-slate-600">
-                  {product.incoterms.join(", ")}
-                </td>
                 <td className="px-3 py-2">
                   {`$${product.priceRangeUsdMt[0]} - $${product.priceRangeUsdMt[1]}`}
                 </td>
@@ -174,20 +201,3 @@ function Inquiries() {
   );
 }
 
-function Section({ title, items }) {
-  return (
-    <div className="space-y-1">
-      <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-        {title}
-      </h3>
-      <ul className="text-sm text-slate-700 space-y-1">
-        {items.map((item) => (
-          <li key={item} className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden="true" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}

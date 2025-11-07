@@ -59,13 +59,13 @@ export default function ChatPanel() {
 
   return (
     <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-200 px-6 py-4">
+      <div className="border-b border-slate-200 px-6 py-4 flex-shrink-0">
         <h2 className="text-lg font-semibold text-slate-900">AI Assistant</h2>
         <p className="text-sm text-slate-500">
           Grounded answers based on Andes Agro Global data.
         </p>
       </div>
-      <div className="flex-1 space-y-4 overflow-y-auto px-6 py-4">
+      <div className="flex-1 min-h-0 overflow-y-auto space-y-4 px-6 py-4 overscroll-contain">
         {messages.map((message, index) => (
           <div
             key={`${message.role}-${index}`}
@@ -92,7 +92,7 @@ export default function ChatPanel() {
           </div>
         )}
       </div>
-      <form onSubmit={handleSubmit} className="border-t border-slate-200 p-4">
+      <form onSubmit={handleSubmit} className="border-t border-slate-200 p-4 flex-shrink-0">
         <div className="flex gap-2">
           <input
             type="text"

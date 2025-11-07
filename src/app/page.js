@@ -3,7 +3,7 @@ import ChatPanel from "@/components/ChatPanel";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 px-4 py-8 lg:px-8">
+    <main className="mx-auto flex h-screen max-w-6xl flex-col gap-6 px-4 py-8 lg:px-8 overflow-hidden">
       <header className="flex flex-col gap-2">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
           Andes Agro Global
@@ -15,9 +15,13 @@ export default function Home() {
         </p>
       </header>
 
-      <section className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
-        <Sidebar />
-        <ChatPanel />
+      <section className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-12 min-h-0">
+        <div className="lg:col-span-8 min-h-0">
+          <Sidebar />
+        </div>
+        <div className="lg:col-span-4 min-h-0 flex w-full">
+          <ChatPanel />
+        </div>
       </section>
     </main>
   );
